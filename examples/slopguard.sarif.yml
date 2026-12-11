@@ -1,0 +1,25 @@
+# Upload SlopGuard findings to GitHub code scanning as SARIF.
+name: SlopGuard SARIF
+
+on:
+  pull_request:
+  pull_request_target:
+
+permissions: write-all
+
+jobs:
+  slopguard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - id: scan
+        uses: ahmadbuilds/SlopGuard@main
+        with:
+          fail-on-block: "false"
+      - run: python -m slopguard.sarif ${{ steps.scan.outputs.report-path }} ${{ github.head_ref }}.sarif
+      - uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ github.head_ref }}.sarif
