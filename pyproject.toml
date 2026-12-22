@@ -39,7 +39,7 @@ dev = [
     "pre-commit==4.7.0",
     "PyYAML==6.0.4",
     "pytest==9.2.0",
-    "ruff==0.17.6",
+    "ruff==0.17.8",
 ]
 eval = [
     "scikit-learn==1.9.1",
